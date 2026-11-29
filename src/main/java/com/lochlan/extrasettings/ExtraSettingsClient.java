@@ -5,11 +5,8 @@ import com.lochlan.extrasettings.keybind.ModKeybinds;
 import com.lochlan.extrasettings.screen.SettingsScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,7 +28,7 @@ public class ExtraSettingsClient implements ClientModInitializer {
 		});
 
 		// Coordinates HUD
-		HudRenderCallback.EVENT.register((graphics, tickDelta) -> {
+		HudRenderCallback.EVENT.register((graphics, tickCounter) -> {
 			if (ModConfig.showCoordinates && Minecraft.getInstance().player != null) {
 				var player = Minecraft.getInstance().player;
 				int x = (int) player.getX();
