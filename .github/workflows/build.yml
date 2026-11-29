@@ -20,21 +20,15 @@ jobs:
           java-version: '21'
           cache: 'gradle'
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew || true
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
-        run: |
-          if [ -f gradlew ]; then
-            ./gradlew build --no-daemon
-          else
-            # Fallback if wrapper not present
-            gradle wrapper --gradle-version 8.10.2 || true
-            ./gradlew build --no-daemon || gradle build --no-daemon
-          fi
+        run: gradle build --no-daemon
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ExtraSettings-jar
           path: build/libs/*.jar
+          if-no-files-found: warn
