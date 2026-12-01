@@ -24,16 +24,18 @@ public class ExtraSettingsClient implements ClientModInitializer {
 			ModConfig.load();
 			ModKeybinds.register();
 
-			// Open settings with ~ key
 			ClientTickEvents.END_CLIENT_TICK.register(client -> {
 				while (ModKeybinds.OPEN_SETTINGS.consumeClick()) {
 					if (client.player != null && client.screen == null) {
-						client.setScreen(new SettingsScreen());
+						try {
+							client.setScreen(new SettingsScreen());
+						} catch (Exception e) {
+							LOGGER.error("Failed to open ExtraSettings screen", e);
+						}
 					}
 				}
 			});
 
-			// Coordinates HUD (modern API for 1.21.11)
 			HudElementRegistry.attachElementBefore(
 					VanillaHudElements.CHAT,
 					Identifier.fromNamespaceAndPath(MOD_ID, "coordinates"),
@@ -57,11 +59,8 @@ public class ExtraSettingsClient implements ClientModInitializer {
 			int y = (int) mc.player.getY();
 			int z = (int) mc.player.getZ();
 			String coords = String.format("XYZ: %d / %d / %d", x, y, z);
-
-			// 1.21.6+ requires full ARGB color (0xAARRGGBB)
 			graphics.drawString(mc.font, coords, 5, 5, 0xFFFFFFFF, true);
 		} catch (Exception ignored) {
-			// Never crash the game from the HUD
 		}
 	}
 }
