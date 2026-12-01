@@ -18,7 +18,6 @@ public class SettingsScreen extends Screen {
 		int y = 40;
 		int spacing = 24;
 
-		// Show Nametags
 		this.addRenderableWidget(CycleButton.onOffBuilder(ModConfig.showNametags)
 				.create(centerX - 100, y, 200, 20, Component.literal("Show Nametags"),
 						(button, value) -> {
@@ -27,7 +26,6 @@ public class SettingsScreen extends Screen {
 						}));
 		y += spacing;
 
-		// Show Coordinates
 		this.addRenderableWidget(CycleButton.onOffBuilder(ModConfig.showCoordinates)
 				.create(centerX - 100, y, 200, 20, Component.literal("Show Coordinates"),
 						(button, value) -> {
@@ -36,7 +34,6 @@ public class SettingsScreen extends Screen {
 						}));
 		y += spacing;
 
-		// Big Red Potion Particles
 		this.addRenderableWidget(CycleButton.onOffBuilder(ModConfig.bigRedPotionParticles)
 				.create(centerX - 100, y, 200, 20, Component.literal("Big Red Potion Particles"),
 						(button, value) -> {
@@ -45,7 +42,6 @@ public class SettingsScreen extends Screen {
 						}));
 		y += spacing;
 
-		// Mute Minecart
 		this.addRenderableWidget(CycleButton.onOffBuilder(ModConfig.muteMinecart)
 				.create(centerX - 100, y, 200, 20, Component.literal("Mute Minecart Sounds"),
 						(button, value) -> {
@@ -54,7 +50,6 @@ public class SettingsScreen extends Screen {
 						}));
 		y += spacing;
 
-		// Mute TNT
 		this.addRenderableWidget(CycleButton.onOffBuilder(ModConfig.muteTnt)
 				.create(centerX - 100, y, 200, 20, Component.literal("Mute TNT Sounds"),
 						(button, value) -> {
@@ -63,7 +58,6 @@ public class SettingsScreen extends Screen {
 						}));
 		y += spacing + 10;
 
-		// Done button
 		this.addRenderableWidget(Button.builder(Component.literal("Done"), button -> this.onClose())
 				.bounds(centerX - 100, y, 200, 20)
 				.build());
@@ -71,9 +65,10 @@ public class SettingsScreen extends Screen {
 
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		this.renderBackground(graphics, mouseX, mouseY, delta);
+		// Let Screen handle background + widgets correctly for 1.21.11
 		super.render(graphics, mouseX, mouseY, delta);
-		graphics.drawCenteredString(this.font, this.title, this.width / 2, 15, 0xFFFFFF);
+		// Title text (full ARGB color required)
+		graphics.drawString(this.font, this.title, this.width / 2 - this.font.width(this.title) / 2, 15, 0xFFFFFFFF, true);
 	}
 
 	@Override
