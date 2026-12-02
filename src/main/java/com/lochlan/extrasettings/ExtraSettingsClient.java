@@ -53,7 +53,6 @@ public class ExtraSettingsClient implements ClientModInitializer {
 							optionsCaptured = true;
 						}
 
-						// Fullbright
 						if (ModConfig.fullbright) {
 							if (savedGamma < 0) savedGamma = client.options.gamma().get();
 							client.options.gamma().set(16.0);
@@ -62,16 +61,13 @@ public class ExtraSettingsClient implements ClientModInitializer {
 							savedGamma = -1;
 						}
 
-						// View bobbing off when enabled
 						client.options.bobView().set(ModConfig.noViewBobbing ? false : savedBobView);
-
-						// Auto jump
 						client.options.autoJump().set(ModConfig.forceAutoJump ? true : savedAutoJump);
 					}
 
-					// Auto sprint
+					// Auto sprint when holding forward
 					if (ModConfig.autoSprint && client.player != null && client.screen == null) {
-						if (client.player.input != null && client.player.input.forwardImpulse > 0.0f) {
+						if (client.options.keyUp.isDown()) {
 							client.player.setSprinting(true);
 						}
 					}
@@ -121,7 +117,7 @@ public class ExtraSettingsClient implements ClientModInitializer {
 			if (ModConfig.showSpeed) {
 				double dx = mc.player.getX() - mc.player.xo;
 				double dz = mc.player.getZ() - mc.player.zo;
-				double speed = Math.sqrt(dx * dx + dz * dz) * 20.0; // blocks/sec
+				double speed = Math.sqrt(dx * dx + dz * dz) * 20.0;
 				graphics.drawString(mc.font, String.format("Speed: %.2f b/s", speed), 5, y, color, true);
 				y += 12;
 			}
