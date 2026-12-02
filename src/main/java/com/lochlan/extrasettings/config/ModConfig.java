@@ -13,19 +13,28 @@ public class ModConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static final File CONFIG_FILE = FabricLoader.getInstance().getConfigDir().resolve("extrasettings.json").toFile();
 
-	// Existing
+	// HUD
 	public static boolean showNametags = true;
 	public static boolean showCoordinates = true;
-	public static boolean bigRedPotionParticles = false;
-	public static boolean muteMinecart = false;
-	public static boolean muteTnt = false;
-
-	// New
 	public static boolean showFPS = true;
 	public static boolean showBiome = true;
 	public static boolean showLightLevel = false;
-	public static boolean fullbright = false;
 	public static boolean showFacing = false;
+	public static boolean showSpeed = false;
+	public static boolean showTime = false;
+
+	// Visual
+	public static boolean fullbright = false;
+	public static boolean noViewBobbing = false;
+	public static boolean bigRedPotionParticles = false;
+
+	// Movement
+	public static boolean autoSprint = false;
+	public static boolean forceAutoJump = false;
+
+	// Sounds (toggles only for now)
+	public static boolean muteMinecart = false;
+	public static boolean muteTnt = false;
 
 	public static void load() {
 		if (CONFIG_FILE.exists()) {
@@ -34,14 +43,19 @@ public class ModConfig {
 				if (data != null) {
 					showNametags = data.showNametags;
 					showCoordinates = data.showCoordinates;
-					bigRedPotionParticles = data.bigRedPotionParticles;
-					muteMinecart = data.muteMinecart;
-					muteTnt = data.muteTnt;
 					showFPS = data.showFPS;
 					showBiome = data.showBiome;
 					showLightLevel = data.showLightLevel;
-					fullbright = data.fullbright;
 					showFacing = data.showFacing;
+					showSpeed = data.showSpeed;
+					showTime = data.showTime;
+					fullbright = data.fullbright;
+					noViewBobbing = data.noViewBobbing;
+					bigRedPotionParticles = data.bigRedPotionParticles;
+					autoSprint = data.autoSprint;
+					forceAutoJump = data.forceAutoJump;
+					muteMinecart = data.muteMinecart;
+					muteTnt = data.muteTnt;
 				}
 			} catch (Exception e) {
 				e.printStackTrace();
@@ -55,14 +69,19 @@ public class ModConfig {
 		ModConfigData data = new ModConfigData();
 		data.showNametags = showNametags;
 		data.showCoordinates = showCoordinates;
-		data.bigRedPotionParticles = bigRedPotionParticles;
-		data.muteMinecart = muteMinecart;
-		data.muteTnt = muteTnt;
 		data.showFPS = showFPS;
 		data.showBiome = showBiome;
 		data.showLightLevel = showLightLevel;
-		data.fullbright = fullbright;
 		data.showFacing = showFacing;
+		data.showSpeed = showSpeed;
+		data.showTime = showTime;
+		data.fullbright = fullbright;
+		data.noViewBobbing = noViewBobbing;
+		data.bigRedPotionParticles = bigRedPotionParticles;
+		data.autoSprint = autoSprint;
+		data.forceAutoJump = forceAutoJump;
+		data.muteMinecart = muteMinecart;
+		data.muteTnt = muteTnt;
 
 		try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
 			GSON.toJson(data, writer);
@@ -74,13 +93,18 @@ public class ModConfig {
 	private static class ModConfigData {
 		boolean showNametags = true;
 		boolean showCoordinates = true;
-		boolean bigRedPotionParticles = false;
-		boolean muteMinecart = false;
-		boolean muteTnt = false;
 		boolean showFPS = true;
 		boolean showBiome = true;
 		boolean showLightLevel = false;
-		boolean fullbright = false;
 		boolean showFacing = false;
+		boolean showSpeed = false;
+		boolean showTime = false;
+		boolean fullbright = false;
+		boolean noViewBobbing = false;
+		boolean bigRedPotionParticles = false;
+		boolean autoSprint = false;
+		boolean forceAutoJump = false;
+		boolean muteMinecart = false;
+		boolean muteTnt = false;
 	}
 }
