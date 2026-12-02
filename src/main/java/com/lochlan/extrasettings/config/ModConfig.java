@@ -13,11 +13,19 @@ public class ModConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static final File CONFIG_FILE = FabricLoader.getInstance().getConfigDir().resolve("extrasettings.json").toFile();
 
+	// Existing
 	public static boolean showNametags = true;
 	public static boolean showCoordinates = true;
 	public static boolean bigRedPotionParticles = false;
 	public static boolean muteMinecart = false;
 	public static boolean muteTnt = false;
+
+	// New
+	public static boolean showFPS = true;
+	public static boolean showBiome = true;
+	public static boolean showLightLevel = false;
+	public static boolean fullbright = false;
+	public static boolean showFacing = false;
 
 	public static void load() {
 		if (CONFIG_FILE.exists()) {
@@ -29,8 +37,13 @@ public class ModConfig {
 					bigRedPotionParticles = data.bigRedPotionParticles;
 					muteMinecart = data.muteMinecart;
 					muteTnt = data.muteTnt;
+					showFPS = data.showFPS;
+					showBiome = data.showBiome;
+					showLightLevel = data.showLightLevel;
+					fullbright = data.fullbright;
+					showFacing = data.showFacing;
 				}
-			} catch (IOException e) {
+			} catch (Exception e) {
 				e.printStackTrace();
 			}
 		} else {
@@ -45,6 +58,11 @@ public class ModConfig {
 		data.bigRedPotionParticles = bigRedPotionParticles;
 		data.muteMinecart = muteMinecart;
 		data.muteTnt = muteTnt;
+		data.showFPS = showFPS;
+		data.showBiome = showBiome;
+		data.showLightLevel = showLightLevel;
+		data.fullbright = fullbright;
+		data.showFacing = showFacing;
 
 		try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
 			GSON.toJson(data, writer);
@@ -59,5 +77,10 @@ public class ModConfig {
 		boolean bigRedPotionParticles = false;
 		boolean muteMinecart = false;
 		boolean muteTnt = false;
+		boolean showFPS = true;
+		boolean showBiome = true;
+		boolean showLightLevel = false;
+		boolean fullbright = false;
+		boolean showFacing = false;
 	}
 }
