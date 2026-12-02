@@ -15,62 +15,56 @@ public class SettingsScreen extends Screen {
 		return Component.literal(name + ": " + (on ? "ON" : "OFF"));
 	}
 
+	private Button toggle(int x, int y, int w, int h, String name, java.util.function.BooleanSupplier getter, java.util.function.Consumer<Boolean> setter) {
+		return Button.builder(label(name, getter.getAsBoolean()), btn -> {
+			boolean next = !getter.getAsBoolean();
+			setter.accept(next);
+			ModConfig.save();
+			btn.setMessage(label(name, next));
+		}).bounds(x, y, w, h).build();
+	}
+
 	@Override
 	protected void init() {
-		int centerX = this.width / 2;
-		int y = 40;
-		int spacing = 24;
+		int left = this.width / 2 - 210;
+		int right = this.width / 2 + 10;
+		int y = 35;
+		int spacing = 22;
+		int btnW = 200;
 
-		// Show Nametags
-		this.addRenderableWidget(Button.builder(label("Show Nametags", ModConfig.showNametags), btn -> {
-			ModConfig.showNametags = !ModConfig.showNametags;
-			ModConfig.save();
-			btn.setMessage(label("Show Nametags", ModConfig.showNametags));
-		}).bounds(centerX - 100, y, 200, 20).build());
+		// Left column
+		this.addRenderableWidget(toggle(left, y, btnW, 20, "Show Coordinates", () -> ModConfig.showCoordinates, v -> ModConfig.showCoordinates = v));
 		y += spacing;
-
-		// Show Coordinates
-		this.addRenderableWidget(Button.builder(label("Show Coordinates", ModConfig.showCoordinates), btn -> {
-			ModConfig.showCoordinates = !ModConfig.showCoordinates;
-			ModConfig.save();
-			btn.setMessage(label("Show Coordinates", ModConfig.showCoordinates));
-		}).bounds(centerX - 100, y, 200, 20).build());
+		this.addRenderableWidget(toggle(left, y, btnW, 20, "Show FPS", () -> ModConfig.showFPS, v -> ModConfig.showFPS = v));
 		y += spacing;
-
-		// Big Red Potion Particles
-		this.addRenderableWidget(Button.builder(label("Big Red Potion Particles", ModConfig.bigRedPotionParticles), btn -> {
-			ModConfig.bigRedPotionParticles = !ModConfig.bigRedPotionParticles;
-			ModConfig.save();
-			btn.setMessage(label("Big Red Potion Particles", ModConfig.bigRedPotionParticles));
-		}).bounds(centerX - 100, y, 200, 20).build());
+		this.addRenderableWidget(toggle(left, y, btnW, 20, "Show Biome", () -> ModConfig.showBiome, v -> ModConfig.showBiome = v));
 		y += spacing;
-
-		// Mute Minecart
-		this.addRenderableWidget(Button.builder(label("Mute Minecart Sounds", ModConfig.muteMinecart), btn -> {
-			ModConfig.muteMinecart = !ModConfig.muteMinecart;
-			ModConfig.save();
-			btn.setMessage(label("Mute Minecart Sounds", ModConfig.muteMinecart));
-		}).bounds(centerX - 100, y, 200, 20).build());
+		this.addRenderableWidget(toggle(left, y, btnW, 20, "Show Facing", () -> ModConfig.showFacing, v -> ModConfig.showFacing = v));
 		y += spacing;
+		this.addRenderableWidget(toggle(left, y, btnW, 20, "Show Light Level", () -> ModConfig.showLightLevel, v -> ModConfig.showLightLevel = v));
 
-		// Mute TNT
-		this.addRenderableWidget(Button.builder(label("Mute TNT Sounds", ModConfig.muteTnt), btn -> {
-			ModConfig.muteTnt = !ModConfig.muteTnt;
-			ModConfig.save();
-			btn.setMessage(label("Mute TNT Sounds", ModConfig.muteTnt));
-		}).bounds(centerX - 100, y, 200, 20).build());
-		y += spacing + 10;
+		// Right column
+		y = 35;
+		this.addRenderableWidget(toggle(right, y, btnW, 20, "Fullbright", () -> ModConfig.fullbright, v -> ModConfig.fullbright = v));
+		y += spacing;
+		this.addRenderableWidget(toggle(right, y, btnW, 20, "Show Nametags", () -> ModConfig.showNametags, v -> ModConfig.showNametags = v));
+		y += spacing;
+		this.addRenderableWidget(toggle(right, y, btnW, 20, "Big Red Potion Particles", () -> ModConfig.bigRedPotionParticles, v -> ModConfig.bigRedPotionParticles = v));
+		y += spacing;
+		this.addRenderableWidget(toggle(right, y, btnW, 20, "Mute Minecart Sounds", () -> ModConfig.muteMinecart, v -> ModConfig.muteMinecart = v));
+		y += spacing;
+		this.addRenderableWidget(toggle(right, y, btnW, 20, "Mute TNT Sounds", () -> ModConfig.muteTnt, v -> ModConfig.muteTnt = v));
 
-		// Done
+		// Done centered at bottom
 		this.addRenderableWidget(Button.builder(Component.literal("Done"), btn -> this.onClose())
-				.bounds(centerX - 100, y, 200, 20)
+				.bounds(this.width / 2 - 100, this.height - 30, 200, 20)
 				.build());
 	}
 
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
 		super.render(graphics, mouseX, mouseY, delta);
-		graphics.drawString(this.font, this.title, this.width / 2 - this.font.width(this.title) / 2, 15, 0xFFFFFFFF, true);
+		graphics.drawString(this.font, this.title, this.width / 2 - this.font.width(this.title) / 2, 12, 0xFFFFFFFF, true);
 	}
 
 	@Override
