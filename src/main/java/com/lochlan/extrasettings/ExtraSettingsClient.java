@@ -24,6 +24,9 @@ public class ExtraSettingsClient implements ClientModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	private static double savedGamma = -1;
+	private static boolean savedBobView = true;
+	private static boolean savedAutoJump = true;
+	private static boolean optionsCaptured = false;
 
 	@Override
 	public void onInitializeClient() {
@@ -44,14 +47,32 @@ public class ExtraSettingsClient implements ClientModInitializer {
 
 				try {
 					if (client.options != null) {
+						if (!optionsCaptured) {
+							savedBobView = client.options.bobView().get();
+							savedAutoJump = client.options.autoJump().get();
+							optionsCaptured = true;
+						}
+
+						// Fullbright
 						if (ModConfig.fullbright) {
-							if (savedGamma < 0) {
-								savedGamma = client.options.gamma().get();
-							}
+							if (savedGamma < 0) savedGamma = client.options.gamma().get();
 							client.options.gamma().set(16.0);
 						} else if (savedGamma >= 0) {
 							client.options.gamma().set(savedGamma);
 							savedGamma = -1;
+						}
+
+						// View bobbing off when enabled
+						client.options.bobView().set(ModConfig.noViewBobbing ? false : savedBobView);
+
+						// Auto jump
+						client.options.autoJump().set(ModConfig.forceAutoJump ? true : savedAutoJump);
+					}
+
+					// Auto sprint
+					if (ModConfig.autoSprint && client.player != null && client.screen == null) {
+						if (client.player.input != null && client.player.input.forwardImpulse > 0.0f) {
+							client.player.setSprinting(true);
 						}
 					}
 				} catch (Exception ignored) {
@@ -97,6 +118,14 @@ public class ExtraSettingsClient implements ClientModInitializer {
 				y += 12;
 			}
 
+			if (ModConfig.showSpeed) {
+				double dx = mc.player.getX() - mc.player.xo;
+				double dz = mc.player.getZ() - mc.player.zo;
+				double speed = Math.sqrt(dx * dx + dz * dz) * 20.0; // blocks/sec
+				graphics.drawString(mc.font, String.format("Speed: %.2f b/s", speed), 5, y, color, true);
+				y += 12;
+			}
+
 			if (ModConfig.showBiome) {
 				BlockPos pos = mc.player.blockPosition();
 				Holder<Biome> holder = mc.level.getBiome(pos);
@@ -112,6 +141,15 @@ public class ExtraSettingsClient implements ClientModInitializer {
 				int blockLight = mc.level.getBrightness(LightLayer.BLOCK, pos);
 				int skyLight = mc.level.getBrightness(LightLayer.SKY, pos);
 				graphics.drawString(mc.font, "Light: Block " + blockLight + " / Sky " + skyLight, 5, y, color, true);
+				y += 12;
+			}
+
+			if (ModConfig.showTime) {
+				long dayTime = mc.level.getDayTime() % 24000L;
+				int hours = (int) ((dayTime / 1000L + 6) % 24);
+				int minutes = (int) ((dayTime % 1000L) * 60 / 1000);
+				long day = mc.level.getDayTime() / 24000L;
+				graphics.drawString(mc.font, String.format("Time: %02d:%02d (Day %d)", hours, minutes, day), 5, y, color, true);
 			}
 		} catch (Exception ignored) {
 		}
