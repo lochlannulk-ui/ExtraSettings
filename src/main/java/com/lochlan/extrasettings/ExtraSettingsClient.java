@@ -12,8 +12,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.LightLayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -40,7 +42,6 @@ public class ExtraSettingsClient implements ClientModInitializer {
 					}
 				}
 
-				// Fullbright handling
 				try {
 					if (client.options != null) {
 						if (ModConfig.fullbright) {
@@ -92,18 +93,15 @@ public class ExtraSettingsClient implements ClientModInitializer {
 
 			if (ModConfig.showFacing) {
 				Direction dir = mc.player.getDirection();
-				String facing = dir.getSerializedName().toUpperCase();
-				graphics.drawString(mc.font, "Facing: " + facing, 5, y, color, true);
+				graphics.drawString(mc.font, "Facing: " + dir.getSerializedName().toUpperCase(), 5, y, color, true);
 				y += 12;
 			}
 
 			if (ModConfig.showBiome) {
 				BlockPos pos = mc.player.blockPosition();
-				Biome biome = mc.level.getBiome(pos).value();
-				String biomeName = mc.level.registryAccess()
-						.lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
-						.getResourceKey(biome)
-						.map(key -> key.location().getPath().replace('_', ' '))
+				Holder<Biome> holder = mc.level.getBiome(pos);
+				String biomeName = holder.unwrapKey()
+						.map(key -> key.identifier().getPath().replace('_', ' '))
 						.orElse("unknown");
 				graphics.drawString(mc.font, "Biome: " + biomeName, 5, y, color, true);
 				y += 12;
@@ -111,8 +109,8 @@ public class ExtraSettingsClient implements ClientModInitializer {
 
 			if (ModConfig.showLightLevel) {
 				BlockPos pos = mc.player.blockPosition();
-				int blockLight = mc.level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, pos);
-				int skyLight = mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos);
+				int blockLight = mc.level.getBrightness(LightLayer.BLOCK, pos);
+				int skyLight = mc.level.getBrightness(LightLayer.SKY, pos);
 				graphics.drawString(mc.font, "Light: Block " + blockLight + " / Sky " + skyLight, 5, y, color, true);
 			}
 		} catch (Exception ignored) {
